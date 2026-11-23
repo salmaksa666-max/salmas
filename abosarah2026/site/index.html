@@ -160,7 +160,7 @@ const fOf=bn=>FOLD.findIndex(f=>f.b.includes(bn));
 function btile(b){const all=[].concat(...b.sys.map(s=>[].concat(...s.g.map(g=>g.q))));const s=stat(all);
  return `<button class="tile" onclick="go({v:'bank',b:'${b.n}'})"><b>${AR[b.n]||b.n}</b><span class="sm">${s.n} سؤال · حليت ${s.d} · غلط ${s.w}${s.d?` · <b>${Math.round(100*(s.d-s.w)/s.d)}%</b>`:""}</span>${bar(s)}</button>`}
 function home(){
- let h=topb("حل سلمى ⭐")+`<div class="tiles">`;
+ let h=topb("حل سلمى ⭐")+`<button class="grp" style="margin:0 0 14px;border-color:var(--acc);border-width:2px" onclick="(()=>{const B=BYB['Silent'];const si=B.sys.findIndex(s=>/اختبري نفسك/.test(s.n));go({v:'quiz',b:'Silent',s:si,g:0,i:0,uns:false})})()"><div class="t"><b>📝 اختبري نفسك: 10 أسئلة (22 نوفمبر)</b><div class="sm">الأجوبة مخفية، اضغطي على الخيار وتعرفين صح ولا غلط</div></div><div class="n">10</div></button><div class="tiles">`;
  FOLD.forEach((f,fi)=>{const bs=BANKS.filter(b=>f.b.includes(b.n));if(!bs.length)return;const all=[].concat(...bs.map(b=>[].concat(...b.sys.map(s=>[].concat(...s.g.map(g=>g.q))))));const s=stat(all);
   h+=`<button class="tile" style="min-height:120px" onclick="go({v:'fold',f:${fi}})"><b style="font-size:1.25em">${f.n}</b><span class="sm">${bs.map(b=>AR[b.n]||b.n).join(" · ")}</span><span class="sm">${s.n} سؤال · حليت ${s.d}${s.d?` · <b>${Math.round(100*(s.d-s.w)/s.d)}%</b>`:""}</span>${bar(s)}</button>`});
  BANKS.filter(b=>fOf(b.n)<0).forEach(b=>{h+=btile(b)});
